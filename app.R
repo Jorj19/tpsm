@@ -2,6 +2,7 @@ library(shiny)
 library(ggplot2)
 
 source("helpers.R")
+source("grafice.R")
 
 # Optional packages for a premium theme (used only if available)
 theme <- NULL
@@ -307,21 +308,11 @@ server <- function(input, output, session) {
   })
 
   output$plot1d_orig <- renderPlot({
-    x <- sample1d()
-    df1 <- data.frame(value = x)
-    ggplot(df1, aes(x = value)) +
-      geom_histogram(bins = 30, fill = "#4c9ad4", color = "white") +
-      labs(title = paste("Eșantion 1D -", input$dist1d), x = NULL, y = "Count") +
-      theme_minimal(base_size = 13) + theme(plot.title = element_text(face = "bold"))
+    plot_histograma_X(sample1d(), input$dist1d)
   })
 
   output$plot1d_trans <- renderPlot({
-    y <- transformed1d()
-    df2 <- data.frame(value = y)
-    ggplot(na.omit(df2), aes(x = value)) +
-      geom_histogram(bins = 30, fill = "#7ccba2", color = "white") +
-      labs(title = paste("Transformare -", input$transform1d), x = NULL, y = "Count") +
-      theme_minimal(base_size = 13) + theme(plot.title = element_text(face = "bold"))
+    plot_histograma_Y(transformed1d(), input$transform1d)
   })
 
   output$stats1d <- renderTable({
@@ -368,22 +359,11 @@ server <- function(input, output, session) {
   })
 
   output$plot2d <- renderPlot({
-    data <- sample2d()
-    df <- data.frame(X = data$X, Y = data$Y)
-    ggplot(df, aes(x = X, y = Y)) +
-      geom_point(alpha = 0.55, color = "#0f3b5a", size = 1.8) +
-      geom_smooth(method = "lm", se = FALSE, color = "#f28e6b", linetype = "dashed") +
-      labs(title = "Normală bivariată", x = "X", y = "Y") +
-      theme_minimal(base_size = 13) + theme(plot.title = element_text(face = "bold"))
+    plot_scatter_2D(sample2d(), input$rho)
   })
 
   output$plotZ <- renderPlot({
-    z <- transformed2d()
-    dfz <- data.frame(Z = z)
-    ggplot(na.omit(dfz), aes(x = Z)) +
-      geom_histogram(bins = 30, fill = "#f28e6b", color = "white") +
-      labs(title = paste("Transformare 2D -", input$transform2d), x = NULL, y = "Count") +
-      theme_minimal(base_size = 13) + theme(plot.title = element_text(face = "bold"))
+    plot_histograma_Z(transformed2d(), input$transform2d)
   })
 
   output$stats2d <- renderTable({
